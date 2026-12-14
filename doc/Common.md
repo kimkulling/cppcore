@@ -50,9 +50,24 @@ void main() {
 
 ## TOptional
 ### Introduction
-### Usecases
-### Examples
+This template class is used to describe a value which is not valid until it will get inited.
 
+### Usecases
+- You want to descripe an argument parameter like verbose logging. The optional parameter will only be set in this case. 
+
+### Examples
+```cpp
+#include <cppcore/Common/TOptional.h>
+
+void main() {
+    TOptional<bool> verbose;
+    verbose.isInited(); // will be false
+    verbose.set(true);
+    if (verbose.isInited()); // will be true
+        bool v = verbose.value(); // will be true
+    }
+}
+```
 ## TSpan
 ### Introduction
 ### Usecases
