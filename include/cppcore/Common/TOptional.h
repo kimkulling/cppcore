@@ -58,7 +58,7 @@ public:
     void set(T value);
 
     /// Default operators.
-    T &operator = ( const T &value);
+    T &operator = (const T &value);
 
     /// The copy constructor.
     bool operator == (const TOptional<T> &rhs) const;
@@ -74,12 +74,12 @@ inline TOptional<T>::TOptional(T defaultValue) : mValue(defaultValue) {
 }
 
 template<class T>
-bool inline TOptional<T>::isInited() const {
+inline bool TOptional<T>::isInited() const {
     return mInited;
 }
 
 template<class T>
-T inline TOptional<T>::value() {
+inline T TOptional<T>::value() {
     if (mInited) {
         return mValue;
     }
@@ -88,7 +88,7 @@ T inline TOptional<T>::value() {
 }
 
 template<class T>
-void inline TOptional<T>::set(T value) {
+inline void TOptional<T>::set(T value) {
     assert(!mInited);
 
     mValue = value;
@@ -106,8 +106,8 @@ inline T &TOptional<T>::operator = (const T &value) {
 }
 
 template<class T>
-inline bool TOptional<T>::operator == (const TOptional &rhs) const {
-    if (mInited == rhs.isInited) {
+inline bool TOptional<T>::operator == (const TOptional<T> &rhs) const {
+    if (mInited == rhs.mInited) {
         if (!mInited) {
             return true;
         }
