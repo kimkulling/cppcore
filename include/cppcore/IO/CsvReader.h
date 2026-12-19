@@ -72,6 +72,32 @@ public:
         }
         return data;
     }
+
+    static std::vector<std::vector<std::string>> readFromMemory(const std::string &memory) {
+        std::vector<std::vector<std::string>> data;
+        std::istringstream stream(memory);
+        std::string line;
+
+        while (std::getline(stream, line)) {
+            std::vector<std::string> row;
+            std::string cell;
+            bool inQuotes = false;
+
+            for (char c : line) {
+                if (c == '"') {
+                    inQuotes = !inQuotes;
+                } else if (c == ',' && !inQuotes) {
+                    row.push_back(cell);
+                    cell.clear();
+                } else {
+                    cell += c;
+                }
+            }
+            row.push_back(cell); // Add last cell
+            data.push_back(row);
+        }
+        return data;
+    }
 };
 
 } // namespace cppcore
