@@ -38,7 +38,6 @@ namespace cppcore {
 //-------------------------------------------------------------------------------------------------
 class CsvReader {
 public:
-
     /// @brief  Read CSV file robustly, handling quoted fields and commas within quotes.
     /// @param[in] filepath The path to the CSV file to be read.
     /// @return A vector of vectors of strings representing the CSV data.
@@ -48,6 +47,32 @@ public:
         std::string line;
 
         while (std::getline(file, line)) {
+            std::vector<std::string> row;
+            std::string cell;
+            bool inQuotes = false;
+
+            for (char c : line) {
+                if (c == '"') {
+                    inQuotes = !inQuotes;
+                } else if (c == ',' && !inQuotes) {
+                    row.push_back(cell);
+                    cell.clear();
+                } else {
+                    cell += c;
+                }
+            }
+            row.push_back(cell); // Add last cell
+            data.push_back(row);
+        }
+        return data;
+    }
+
+    static std::vector<std::vector<std::string>> readFromMemory(const std::string &memory) {
+        std::vector<std::vector<std::string>> data;
+        std::istringstream stream(memory);
+        std::string line;
+
+        while (std::getline(stream, line)) {
             std::vector<std::string> row;
             std::string cell;
             bool inQuotes = false;

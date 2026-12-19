@@ -37,7 +37,12 @@ struct FSSpace {
     long inUse{0L};     ///< The used capacity
 };
 
+//-------------------------------------------------------------------------------------------------
+///	@class		FileSystem
+///	@ingroup	CPPCore
+
 /// @brief  This class provides some common OS-specific file operations.
+//-------------------------------------------------------------------------------------------------
 class FileSystem {
 public:
     /// @brief  The class constructor with the location.
